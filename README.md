@@ -1,3 +1,5 @@
+[![Java Maven CI](https://github.com/Pankhuri-Baranwal/nextwork-web-project/actions/workflows/build.yml/badge.svg)](https://github.com/Pankhuri-Baranwal/nextwork-web-project/actions/workflows/build.yml)
+
 # Java Web App Deployment with AWS CI/CD
 
 Welcome to this project combining Java web app development and AWS CI/CD tools!
@@ -64,3 +66,22 @@ Thank you for exploring this project! I'll continue to build this pipeline and a
 A big shoutout to **[NextWork](https://learn.nextwork.org/app)** for their project guide and support. [You can get started with this DevOps series project too by clicking here.](https://learn.nextwork.org/projects/aws-devops-vscode?track=high)
 
 
+
+## CI/CD Pipeline
+
+Every push runs a GitHub Actions workflow (`.github/workflows/build.yml`):
+
+1. Checks out the code.
+2. Sets up Java 17 (Temurin).
+3. Builds and verifies the WAR with Maven (`mvn clean verify`).
+4. Builds the Docker image from the Tomcat 9 / Java 17 base image.
+5. On pushes to `master`, publishes the image to GitHub Container Registry (`ghcr.io`) using the built-in `GITHUB_TOKEN`.
+
+### Run locally
+
+```bash
+./build.sh
+docker run -p 8080:8080 nextwork-web-app:latest
+```
+
+Then open http://localhost:8080.
